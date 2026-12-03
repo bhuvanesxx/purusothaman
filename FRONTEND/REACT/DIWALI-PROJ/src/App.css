@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', Arial, sans-serif;
+  color: #351813;
+  background: #fff9ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-width: 320px; }
+a { color: inherit; }
+
+.navbar {
+  min-height: 76px;
+  padding: 18px 8%;
+  background: #290c0c;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 4px 18px #17060630;
+}
+.brand {
+  color: #ffc857;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { color: #fff4df; text-decoration: none; font-weight: 600; transition: color .2s; }
+.nav-links a:hover { color: #ffc857; }
+
+.hero {
+  min-height: 560px;
+  padding: 90px 8%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 50% 45%, #71301975, transparent 48%),
+    linear-gradient(120deg, #210707eF, #4b170de8),
+    url('https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1600') center/cover;
+}
+.hero-content { max-width: 820px; }
+.eyebrow { color: #c27a21; font-size: 12px; font-weight: 700; letter-spacing: 3px; }
+.hero .eyebrow { color: #ffd47a; }
+.hero h1 {
+  margin: 18px 0;
+  color: #ffd071;
+  font: 800 clamp(38px, 6vw, 66px)/1.12 'Playfair Display', Georgia, serif;
+}
+.hero h2 { margin-bottom: 18px; font-size: clamp(19px, 3vw, 26px); }
+.hero-content > p:not(.eyebrow) { max-width: 650px; margin: auto; color: #f8e8d8; line-height: 1.8; }
+.primary-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: #ffc857;
+  color: #351813;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+.primary-button:hover { transform: translateY(-3px); background: #ffe0a0; }
+
+.section { padding: 78px 8%; }
+.section-heading { text-align: center; margin-bottom: 36px; }
+.section-heading h2, .memories h2 {
+  margin: 12px 0;
+  color: #681e15;
+  font: 700 clamp(30px, 4vw, 42px) 'Playfair Display', Georgia, serif;
+}
+.section-heading > p:last-child { color: #806e64; }
+
+.progress-card {
+  max-width: 620px;
+  margin: 0 auto 42px;
+  padding: 22px 25px;
+  border: 1px solid #f0dfc8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px #4b1a0c0b;
+}
+.progress-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.progress-label strong { color: #b66b13; font-size: 22px; }
+.progress-bg { height: 13px; margin: 14px 0 9px; overflow: hidden; border-radius: 20px; background: #f0e3d1; }
+.progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c76b19, #ffd05e); transition: width .35s ease; }
+.progress-card > p { color: #86766c; font-size: 13px; }
+
+.activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.activity-card {
+  padding: 25px;
+  border: 1px solid #f0e3d2;
+  border-bottom: 4px solid #d9902b;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 7px 22px #4b1a0c0c;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.activity-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px #4b1a0c18; }
+.activity-card.completed { background: #fff8e9; border-bottom-color: #32945a; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.activity-icon { font-size: 35px; }
+.activity-time { color: #ad681b; font-size: 13px; font-weight: 700; }
+.activity-card h3 { margin-bottom: 9px; color: #5b2118; font-size: 18px; }
+.activity-card > p { min-height: 66px; color: #80736b; font-size: 14px; line-height: 1.65; }
+.complete-button {
+  margin-top: 18px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 22px;
+  background: #641d15;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.completed .complete-button { background: #27834c; }
+.complete-button:hover { filter: brightness(1.12); }
+
+.memories { background: #f8e8cf; text-align: center; }
+.memories-copy { max-width: 720px; margin: 0 auto; color: #705d50; line-height: 1.85; }
+.memory-highlight {
+  max-width: 650px;
+  margin: 32px auto 0;
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #efd5ac;
+  border-radius: 18px;
+  background: #fffaf1;
+}
+.memory-highlight > span { font-size: 35px; }
+.memory-highlight h3 { color: #76291b; font: 700 23px 'Playfair Display', Georgia, serif; }
+.memory-highlight p { margin-top: 8px; color: #a66a24; font-size: 14px; }
+
+.footer { padding: 38px 20px; background: #290c0c; color: #f9ead7; text-align: center; }
+.footer h2 { margin-bottom: 10px; color: #ffc857; font: 700 27px 'Playfair Display', Georgia, serif; }
+.footer p { margin-bottom: 10px; }
+.footer small { color: #d3bba6; }
+
+@media (max-width: 900px) {
+  .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding: 65px 6%; }
+}
+@media (max-width: 600px) {
+  .navbar { padding: 16px 5%; flex-direction: column; gap: 14px; }
+  .nav-links { gap: 20px; }
+  .hero { min-height: 500px; padding: 65px 6%; }
+  .activity-grid { grid-template-columns: 1fr; }
+  .section { padding: 55px 6%; }
+  .progress-card { padding: 18px; }
+  .memory-highlight { padding: 20px 12px; }
+  .memory-highlight h3 { font-size: 19px; }
+}
+
+
+/* MY DAY - TWO IMAGE CARDS */
+.myday-gallery {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.day-card {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #f0e3d2;
+  box-shadow: 0 8px 24px #4b1a0c12;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.day-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px #4b1a0c1c;
+}
+
+.day-card img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.day-card-content {
+  padding: 24px;
+}
+
+.day-time {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #ad681b;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.day-card-content h3 {
+  margin-bottom: 10px;
+  color: #5b2118;
+  font: 700 23px 'Playfair Display', Georgia, serif;
+}
+
+.day-card-content p {
+  color: #80736b;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (max-width: 650px) {
+  .myday-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .day-card img {
+    height: 220px;
+  }
+}

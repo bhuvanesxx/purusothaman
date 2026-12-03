@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal dashboard for daily coding assignments.">
+  <title>Daily Coding Assignments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Welcome Our World</p>
+      <h1>FRONTEND</h1>
+      <p class="subtitle">One place for all your coding practice.</p>
+      <div class="hero-stats">
+        <div><strong id="technologyCount">6</strong><span>Technologies</span></div>
+        <div><strong id="taskCount">0</strong><span>Assignments</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">I Love Coding</p>
+        <h2>Task  Menu</h2>
+      </div>
+      <label class="search-wrap">
+        <span class="sr-only">Search technologies or assignments</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search technologies or tasks…">
+      </label>
+    </section>
+
+    <section id="technologyGrid" class="technology-grid" aria-live="polite"></section>
+
+    <section id="assignmentSection" class="assignment-section hidden">
+      <div class="assignment-header">
+        <button id="backButton" class="back-button" type="button">← All technologies</button>
+        <div>
+          <p class="eyebrow" id="selectedEyebrow">ASSIGNMENTS</p>
+          <h2 id="selectedTitle">HTML assignments</h2>
+          <p id="selectedDescription" class="muted"></p>
+        </div>
+        <span id="selectedCount" class="count-pill">0 tasks</span>
+      </div>
+      <div id="assignmentList" class="assignment-list"></div>
+    </section>
+
+    <section id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">⌕</div>
+      <h3>No matching assignments</h3>
+      <p>Try another search term or add the assignment to <code>assignments.js</code>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Daily Coding Practice <span>•</span> Keep learning, one task at a time.</p>
+    <p class="footer-tip">To add more days or tasks, edit <code>assignments.js</code>.</p>
+  </footer>
+
+  <script src="assignments.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
