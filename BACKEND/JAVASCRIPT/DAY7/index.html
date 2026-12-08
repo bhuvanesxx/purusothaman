@@ -1,0 +1,129 @@
+
+<script>
+const objarr = [
+    { name: "react", price: 7000 },
+    { name: "JS", price: 5000 },
+    { name: "Node", price: 36000 },
+    { name: "HTML", price: 25000 },
+    { name: "CSS", price: 7000 }
+];
+
+// 1. forEach() - Multiples of 3
+const arr = [3, 5, 9, 10, 12, 14];
+
+console.log("1. Multiples of 3:");
+
+arr.forEach((num) => {
+    if (num % 3 === 0) {
+        console.log(num);
+    }
+});
+
+
+// 2. map() - Extract course names
+const names = objarr.map((e) => e.name);
+
+console.log("2. Course Names:");
+console.log(names);
+
+
+// 3. find() - First course above 30000
+const firstCourse = objarr.find((e) => e.price > 30000);
+
+console.log("3. First Course Above 30000:");
+console.log(firstCourse);
+
+
+// 4. filter() - Courses priced 7000 or less
+const filteredCourses = objarr.filter((e) => e.price <= 7000);
+
+console.log("4. Courses Below or Equal to 7000:");
+console.log(filteredCourses);
+
+
+// 5. reduce() - Total and Average
+const total = objarr.reduce((sum, e) => {
+    return sum + e.price;
+}, 0);
+
+const average = total / objarr.length;
+
+console.log("5. Total Price:", total);
+console.log("Average Price:", average);
+
+
+// 6. find() and filter()
+const firstMatch = objarr.find((course) =>
+    course.price >= 5000 && course.price <= 10000
+);
+
+console.log("6. First Match:");
+console.log(firstMatch);
+
+const allMatches = objarr.filter((course) =>
+    course.price >= 5000 && course.price <= 10000
+);
+
+console.log("All Matches:");
+console.log(allMatches);
+
+
+// Above 40000
+const findAbove = objarr.find((course) => course.price > 40000);
+const filterAbove = objarr.filter((course) => course.price > 40000);
+
+console.log("Find Above 40000:", findAbove);
+console.log("Filter Above 40000:", filterAbove);
+
+
+// 7. Shopping Cart Bill
+const cart = [
+    { name: "Keyboard", price: 800, quantity: 2 },
+    { name: "Mouse", price: 500, quantity: 0 },
+    { name: "Headset", price: 1200, quantity: 1 }
+];
+
+// filter()
+const selected = cart.filter((product) => product.quantity > 0);
+
+// map()
+const result = selected.map((product) => {
+    return {
+        name: product.name,
+        subtotal: product.price * product.quantity
+    };
+});
+
+// reduce()
+const finalBill = result.reduce((total, product) => {
+    return total + product.subtotal;
+}, 0);
+
+console.log("7. Shopping Cart:");
+console.log(result);
+console.log("Final Bill:", finalBill);
+
+
+// 8. Predict Output and Fix Callback
+const marks = [45, 60, 75];
+
+// Original callback
+const originalMarks = marks.map((mark) => {
+    mark + 5;
+});
+
+console.log("Original Output:", originalMarks);
+
+// Fixed map()
+const updatedMarks = marks.map((mark) => {
+    return mark + 5;
+});
+
+console.log("Updated Marks:", updatedMarks);
+
+// forEach()
+updatedMarks.forEach((mark) => {
+    console.log(mark);
+});
+
+</script>

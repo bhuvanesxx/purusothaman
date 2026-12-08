@@ -1,0 +1,160 @@
+<script>
+// 1. Declare and Update Variables
+
+var studentName = "Arun";
+
+let score = 50;
+score = 75;
+
+const course = "JavaScript";
+
+console.log("1. Variables");
+console.log(studentName);
+console.log(score);
+console.log(course);
+
+
+// 2. Test Block Scope
+
+function checkScope() {
+    if (true) {
+        var first = 10;
+        let second = 20;
+        const third = 30;
+    }
+
+    console.log("2. Block Scope");
+    console.log(first);
+
+    // console.log(second); // ReferenceError
+    // console.log(third);  // ReferenceError
+}
+
+checkScope();
+
+
+// 3. Variable Shadowing
+
+let marks = 80;
+
+function showMarks() {
+    let marks = 95;
+    console.log("3. Inside marks:", marks);
+}
+
+showMarks();
+console.log("Outside marks:", marks);
+
+
+// 4. If Else Syntax
+
+let studentMarks = 65;
+let status;
+
+if (studentMarks >= 50) {
+    status = "Pass";
+} else {
+    status = "Fail";
+}
+
+console.log("4. Status:", status);
+
+studentMarks = 35;
+
+if (studentMarks >= 50) {
+    status = "Pass";
+} else {
+    status = "Fail";
+}
+
+console.log("Status:", status);
+
+
+// 5. Early Return
+
+function checkAge(age) {
+    if (age < 18) {
+        console.log("Not eligible");
+        return;
+    }
+
+    console.log("Eligible");
+}
+
+console.log("5. Check Age");
+checkAge(16);
+checkAge(21);
+
+
+// 6. Counter Using Closure
+
+function createCounter() {
+    let count = 10;
+
+    return function () {
+        count++;
+        console.log(count);
+    };
+}
+
+let firstCounter = createCounter();
+let secondCounter = createCounter();
+
+console.log("6. Closure Counter");
+
+firstCounter();
+firstCounter();
+secondCounter();
+firstCounter();
+
+
+// 7. Increment Operators
+
+let total = 100;
+
+total += 50;
+
+console.log("7. Increment Operators");
+console.log(total);
+console.log(total++);
+console.log(total);
+console.log(++total);
+
+
+
+// 9. 
+
+let a = null;
+let b = 0;
+let c = "";
+let d = "JavaScript";
+
+console.log("10. Falsy and Truthy");
+
+if (!a) {
+    console.log("Falsy");
+} else {
+    console.log("Truthy");
+}
+
+if (!b) {
+    console.log("Falsy");
+} else {
+    console.log("Truthy");
+}
+
+if (!c) {
+    console.log("Falsy");
+} else {
+    console.log("Truthy");
+}
+
+if (!d) {
+    console.log("Falsy");
+} else {
+    console.log("Truthy");
+}
+
+if (a === null) {
+    console.log("Null value");
+}
